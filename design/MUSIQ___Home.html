@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MUSIQ — Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#00ace9",
+            "on-tertiary": "#00344a",
+            "secondary-fixed": "#e5e2e1",
+            "surface-tint": "#ffb690",
+            "on-error-container": "#ffdad6",
+            "on-primary-container": "#5f2600",
+            "on-secondary-fixed": "#1c1b1b",
+            "secondary-container": "#474746",
+            "background": "#131313",
+            "on-surface": "#e5e2e1",
+            "primary-fixed": "#ffdbca",
+            "secondary": "#c8c6c5",
+            "primary-container": "#ff7a24",
+            "error": "#ffb4ab",
+            "surface-container-high": "#2a2a2a",
+            "secondary-fixed-dim": "#c8c6c5",
+            "outline": "#a78b7d",
+            "inverse-primary": "#9d4300",
+            "tertiary-fixed": "#c5e7ff",
+            "surface-container-low": "#1c1b1b",
+            "on-surface-variant": "#e0c0b1",
+            "surface-container-lowest": "#0e0e0e",
+            "on-primary-fixed-variant": "#783200",
+            "primary-fixed-dim": "#ffb690",
+            "surface-container": "#201f1f",
+            "surface-bright": "#3a3939",
+            "error-container": "#93000a",
+            "on-background": "#e5e2e1",
+            "on-tertiary-container": "#003c54",
+            "on-secondary": "#313030",
+            "surface": "#131313",
+            "on-primary-fixed": "#341100",
+            "on-tertiary-fixed": "#001e2d",
+            "on-error": "#690005",
+            "inverse-on-surface": "#313030",
+            "tertiary-fixed-dim": "#7ed0ff",
+            "on-primary": "#552100",
+            "primary": "#ffb690",
+            "on-secondary-container": "#b7b4b4",
+            "surface-variant": "#353534",
+            "tertiary": "#7ed0ff",
+            "surface-container-highest": "#353534",
+            "on-secondary-fixed-variant": "#474746",
+            "on-tertiary-fixed-variant": "#004c6a",
+            "surface-dim": "#131313",
+            "outline-variant": "#584237",
+            "inverse-surface": "#e5e2e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "headline-lg-mobile": ["Manrope"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "title-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen pb-40">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 docked full-width bg-surface/80 dark:bg-surface/80 backdrop-blur-xl">
+<div class="flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-space-sm">
+<button aria-label="User profile avatar" class="w-9 h-9 rounded-full overflow-hidden ring-1 ring-outline-variant/40 active:scale-95 transition-transform duration-150">
+<img class="w-full h-full object-cover" data-alt="Close-up studio portrait of a minimalist audiophile listener wearing sleek matte-black studio headphones, illuminated by a subtle warm amber rim light against a deep charcoal background. The mood is focused, serene, and refined, matching a luxury dark-mode audio interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAuBN1vKauLEZjPPV0mAiWM52CQING7JJiVyjKWkWKcU5ROQcvzFLtAPegi-mZuEZIf-9gN-SCcGslx8HtB4eQ-D2qjU4pXRcaCRWN_ZnRI8-AkPVNUbgIWN5VgysjAk9gRudcp9aP_-yvIWnXSY9ECxRA8Lyvg_dFZ83X9A6fLuxYGU5ozQQb7CsmF9ILbWtl9um00Y0_WajlcPO1PZyu_mNdywaY7xNKjhU61szT"/>
+</button>
+<span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface tracking-tight">MUSIQ</span>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface text-label-lg font-label-lg hover:bg-surface-bright active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span>Import Music</span>
+</button>
+</div>
+</header>
+<main class="px-4 pt-space-md space-y-space-xl">
+<!-- Hero Greeting -->
+<section>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface tracking-tight">
+        Your music.<br/>
+<span class="text-on-surface-variant">Your world.</span>
+</h1>
+</section>
+<!-- Featured Album Card with Adaptive #FF7A24 Ambient Glow -->
+<section class="relative">
+<!-- Ambient Glow -->
+<div class="absolute -inset-3 rounded-xl bg-primary-container/25 blur-3xl pointer-events-none"></div>
+<div class="relative bg-surface-container/90 backdrop-blur-xl border border-outline-variant/30 rounded-xl p-space-md overflow-hidden">
+<div class="relative aspect-square w-full rounded-lg overflow-hidden mb-space-md">
+<img class="w-full h-full object-cover" data-alt="Minimalist luxury album cover art for Midnight Resonance featuring an abstract dark obsidian monolith bathed in a warm, diffused #FF7A24 amber and copper light beam. Subtle analog film grain, deep shadows, and architectural precision evoke high-end studio hardware." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4PTOtkMfLUHDCF0wfhvCY-BtnKneovTpTZ1KZRASCSiW6sbSBy4u7w5USOEyvUg5-7R0YOvYnW4f3SN95ssxWFHRz37qeKrd7vQlqz1bAzCSM_kBba9oUB_ggXMpCqtrpS_WeV1c8s36zF_zpkQFIEG3nO3pcANPnwv-WHHauQYs9YM7uGw9iHEqbQOhNE9oEE-kjrX5aSOxmkSNPSi5TGsIMus5hpiLye3DtOodT"/>
+<div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/30 flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface">Featured Album · Lossless</span>
+</div>
+</div>
+<div class="flex items-end justify-between gap-space-md">
+<div class="min-w-0">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface truncate">Midnight Resonance</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5 truncate">Kaelen Vance</p>
+</div>
+<button class="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary-container text-on-primary-container font-title-md text-title-md hover:brightness-110 active:scale-95 transition-all duration-150" id="play-all-btn">
+<span class="material-symbols-outlined text-[20px]" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span>Play All</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Recently Played Horizontal Scroll -->
+<section class="space-y-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Recently Played</h3>
+<button class="font-label-lg text-label-lg text-primary hover:text-primary-fixed transition-colors">See all</button>
+</div>
+<div class="flex gap-space-md overflow-x-auto no-scrollbar pb-1 -mx-4 px-4">
+<!-- Card 1 -->
+<div class="w-36 shrink-0 bg-surface-container border border-outline-variant/20 rounded-xl p-space-sm hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-150">
+<div class="aspect-square w-full rounded-lg overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="Atmospheric electronic album cover featuring brushed anodized aluminum waveforms reflecting soft warm orange light in a pitch-black studio void. Minimalist, tactile, and precision-engineered aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbJeUgWT0VPs99npulxqLwwcCzr55rUEnovP7LOGT_MPj0o6KWrRhOlsnF-pT4uDNP8E_RNyb7bX9Nsij6VjrCvTB9scVxo3N6YDDDLcvKYbUf9EtYwr0afbwF5sEUbSQ5yuYnMSUEDMSY9hjY1gb10WWFuLCazhhMg-14YM64Frt4FfSYI0_4rj6El0IBNJGQPlMRCeura8hnoHLnPP98VEy2lZIk41GcWtGy7Gfr"/>
+</div>
+<p class="font-title-md text-title-md text-on-surface truncate">Analog Dreams</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Sora Takahashi</p>
+</div>
+<!-- Card 2 -->
+<div class="w-36 shrink-0 bg-surface-container border border-outline-variant/20 rounded-xl p-space-sm hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-150">
+<div class="aspect-square w-full rounded-lg overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="Moody nocturnal jazz album artwork showing a solitary brass saxophone silhouette emerging from deep charcoal shadows with a subtle amber spotlight. High-contrast minimalist luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFRnuWmN2QcSXy3-EQVqaiRU-a5hY42si1TnqvOvjYnUhxGLAmdtAscp2V_U7XVX63j6nOZL5RUHCcUhjYgjJtQPrF0U9f1rYcA1jBOjYvwKZ7XV4TnpRE82n8oI7SiO2-9_zG89oDdwFZQk15v2vbUJgrugRpSCMZcpKSIZalUTwPQQNKQu35STWz8LJPmdZrfoZkD6VsaIgCoiZbmBhT1qFJ5j94run9JlF4kcHx"/>
+</div>
+<p class="font-title-md text-title-md text-on-surface truncate">Velvet Static</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Marcus Cole</p>
+</div>
+<!-- Card 3 -->
+<div class="w-36 shrink-0 bg-surface-container border border-outline-variant/20 rounded-xl p-space-sm hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-150">
+<div class="aspect-square w-full rounded-lg overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="Minimalist ambient album cover depicting concentric ripples on dark liquid mercury illuminated by a faint copper glow. Serene, deep-black, and audiophile-inspired composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrsBSDSq11WVGxAyzTmDF6-hhCXPD-tt0l2N42OsRfQB6v40YFVcbMTkmC4zmcei7MZkDH6EB9HaQS5fSlz3hhMKudyQmeZhCsu6NfMU-dMLhZWr8NsMZ7bWRG2wKErbJ3Ta4OpNzTWuxBZZiXnE76tJ0xa0rFMWO6DCvAek8JDfpHBNt52fm0i4dO4ZtItwI1_kWMVQTZoF9x7KcJjiDkUvFoWSSs9mO2Tt7SKKpX"/>
+</div>
+<p class="font-title-md text-title-md text-on-surface truncate">Submerged</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Elena Rostova</p>
+</div>
+<!-- Card 4 -->
+<div class="w-36 shrink-0 bg-surface-container border border-outline-variant/20 rounded-xl p-space-sm hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-150">
+<div class="aspect-square w-full rounded-lg overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="Sleek industrial synthwave album art featuring geometric matte-black acoustic panels with a single glowing #FF7A24 LED strip. Clean, modern, and restrained dark-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClqHUw5lXsA63d1UhHPCQkLCOzkn6ePfzVNz4m9TLlO6VEJPVFcjqVoLLfuqJaVNglVIDHi2uj2QRdTINDJTNog9pRdIJ9S-1Kx0tHpLqdySBKv8oIxLarG3-BNgCXigIkDw8LWeSPV7ypAhoQOMdPF_Vw6dDOYqZAjpafkoURiq1ZJgW7TbNwtPo_tr-UlnO4OHi7FamnqXllV2C2jhzRq6BzZflSmYWjCJh8WrBP"/>
+</div>
+<p class="font-title-md text-title-md text-on-surface truncate">Carbon Echo</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Kaelen Vance</p>
+</div>
+</div>
+</section>
+<!-- Your Favorite Tracks -->
+<section class="space-y-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Your Favorite Tracks</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 tracks</span>
+</div>
+<div class="space-y-space-xs">
+<!-- Track 1 (Active) -->
+<div class="track-row flex items-center justify-between p-space-sm rounded-lg bg-surface-container-high/60 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-space-md min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover shrink-0" data-alt="Square album thumbnail for Midnight Resonance showing dark obsidian geometry with warm amber light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWFk6tC2ftjV-dxNG9rOisd7maNh92TGwwZYNJ6NLFnCkRxBFEsHybT3Uh0uYPgISddkOdzj6ffLPRKxKx1w1KRXxelXB9lZBzO_zONlgN1iIX54ulikiRZ_ELi50t7whacqFAAaZ1kHKR_PoOZ7m7wNzSVwoSyY1sjQrLxV2zHgc-k_qxnahOmTq3JlKllCEXZ0M4JiTPeY09YWdgOhkfq1zE8CVVyC1uISBMQK9O"/>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-primary-container truncate">Midnight Resonance</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Kaelen Vance</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">4:12</span>
+<button aria-label="Favorite" class="like-btn text-primary-container active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+</div>
+<!-- Track 2 -->
+<div class="track-row flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-space-md min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover shrink-0" data-alt="Square album thumbnail for Analog Dreams featuring brushed aluminum soundwaves in deep charcoal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiwfB1_3WbnbfeLwhYD3wd5oPdgp0b3nYaQL5atp9e2et8PSpO-_Bh4gZqYAkkU16buVWzZc7uu7iqHjryJxKSMr8Fm9snraVAgYs_SgkYGM0BRh4VUihkll36RGRqbrkJLbgcK2IiI3Jh7t3D-UtE4mNcbkYObhIxM4fIxNElepwio1pZ96p-Mr2oqbAkm39lQSW2j_TQ2DwSHWj_H44kfCSB2JyH2rvM66EgYuTC"/>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Silicon Dawn</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Sora Takahashi</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">3:48</span>
+<button aria-label="Favorite" class="like-btn text-primary-container active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+</div>
+<!-- Track 3 -->
+<div class="track-row flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-space-md min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover shrink-0" data-alt="Square album thumbnail for Velvet Static with moody nocturnal brass silhouette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgwVskXralYffuKi05NznseA9X4O-S5ht1451V-lTxwrlAM4oDtYdl_QoeRh-8nJce1je3GJyN-AFB6eeFwsxYZ7_avGVVvBCA2lA9K8vevOvi21kvarNGtWxV-pMQ7TjsjdPe-BqIW26ZsgR-UBhQCvlCh5OS8yELPi6s1sG2z5jOOc6uWMMlWfwPTZMdTgr6kVo-MS4xGp_zbAArf_i0-fpfWTaJzEjw7j3gS_s2"/>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Nocturne in Copper</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Marcus Cole</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">5:04</span>
+<button aria-label="Favorite" class="like-btn text-primary-container active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+</div>
+<!-- Track 4 -->
+<div class="track-row flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-space-md min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover shrink-0" data-alt="Square album thumbnail for Submerged with dark liquid mercury ripples." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGPEauWDKiXATybd01Uamm_DoW_yFz1TRQdr6u7k4UExaPMy8hT8J3ovEJ86nCcUQLaZFiXQsZ6L72Sb31817eW57ehDZ1aRJVGnmtOfhPrDJ4F_nqgKIqpXB5Xxq-kjN9qtfnyRe9sIKK8bVbXgrGGYKGTI3E6ucuNIUejMoNWaZPqrtcEzYecrErxD5KKfl6isPJuvKXID7o4Iep1yNrEb7K6Lypm34it9SJYaSl"/>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Glass Horizon</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Elena Rostova</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">3:29</span>
+<button aria-label="Favorite" class="like-btn text-primary-container active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Persistent Glassmorphic Mini-Player -->
+<div class="fixed bottom-[72px] left-3 right-3 z-40 bg-surface-container/80 backdrop-blur-xl border border-outline-variant/30 rounded-xl overflow-hidden">
+<div class="flex items-center justify-between px-3 py-2.5 gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover shrink-0" data-alt="Mini-player album thumbnail for Midnight Resonance featuring dark obsidian geometry and warm amber glow." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyS4ufC5vVnYIoDlLEzKov-LElayImUpNGJvX8gp0WS_Bd27uUbzd40vF_5Kg6S5CR7Mp51BnxazeBJHmA7oWxHqzlHk97fI9kSs1sMVzoovw06xknvq3gnPGTulBbc4f3q48antH7KikjKaUazXlfZK0QhyG8DjqgGo7y_Ge4gnHFM_mCH4mRTCupi7ov5GU_Z1XThbFi93rsJEqRdm5o4n6GumWiH9110hZVBhf0"/>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Midnight Resonance</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Kaelen Vance</p>
+</div>
+</div>
+<button aria-label="Play or Pause" class="w-10 h-10 rounded-full bg-inverse-surface text-inverse-on-surface flex items-center justify-center shrink-0 active:scale-95 transition-transform duration-150" id="mini-play-btn">
+<span class="material-symbols-outlined text-[22px]" data-icon="pause" id="mini-play-icon" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+</div>
+<!-- Thin Dynamic #FF7A24 Progress Bar -->
+<div class="w-full h-1 bg-surface-variant/50">
+<div class="h-full bg-primary-container transition-all duration-300" id="mini-progress" style="width: 42%;"></div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-xl">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1.5 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-full active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="search">search</span>
+<span class="font-label-sm text-label-sm mt-0.5">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-full active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="library_music">library_music</span>
+<span class="font-label-sm text-label-sm mt-0.5">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-full active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="queue_music">queue_music</span>
+<span class="font-label-sm text-label-sm mt-0.5">Playlists</span>
+</a>
+</nav>
+<script>
+    const miniPlayBtn = document.getElementById('mini-play-btn');
+    const miniPlayIcon = document.getElementById('mini-play-icon');
+    const playAllBtn = document.getElementById('play-all-btn');
+    let isPlaying = true;
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      miniPlayIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+    }
+
+    miniPlayBtn.addEventListener('click', togglePlay);
+    playAllBtn.addEventListener('click', () => {
+      if (!isPlaying) togglePlay();
+    });
+
+    document.querySelectorAll('.like-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isFilled = icon.style.fontVariationSettings.includes('1');
+        if (isFilled) {
+          icon.style.fontVariationSettings = "'FILL' 0";
+          btn.classList.remove('text-primary-container');
+          btn.classList.add('text-on-surface-variant');
+        } else {
+          icon.style.fontVariationSettings = "'FILL' 1";
+          btn.classList.add('text-primary-container');
+          btn.classList.remove('text-on-surface-variant');
+        }
+      });
+    });
+  </script>
+</body></html>

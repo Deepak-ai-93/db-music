@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MUSIQ — Search &amp; Playback Queue</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#00ace9",
+            "on-tertiary": "#00344a",
+            "secondary-fixed": "#e5e2e1",
+            "surface-tint": "#ffb690",
+            "on-error-container": "#ffdad6",
+            "on-primary-container": "#5f2600",
+            "on-secondary-fixed": "#1c1b1b",
+            "secondary-container": "#474746",
+            "background": "#131313",
+            "on-surface": "#e5e2e1",
+            "primary-fixed": "#ffdbca",
+            "secondary": "#c8c6c5",
+            "primary-container": "#ff7a24",
+            "error": "#ffb4ab",
+            "surface-container-high": "#2a2a2a",
+            "secondary-fixed-dim": "#c8c6c5",
+            "outline": "#a78b7d",
+            "inverse-primary": "#9d4300",
+            "tertiary-fixed": "#c5e7ff",
+            "surface-container-low": "#1c1b1b",
+            "on-surface-variant": "#e0c0b1",
+            "surface-container-lowest": "#0e0e0e",
+            "on-primary-fixed-variant": "#783200",
+            "primary-fixed-dim": "#ffb690",
+            "surface-container": "#201f1f",
+            "surface-bright": "#3a3939",
+            "error-container": "#93000a",
+            "on-background": "#e5e2e1",
+            "on-tertiary-container": "#003c54",
+            "on-secondary": "#313030",
+            "surface": "#131313",
+            "on-primary-fixed": "#341100",
+            "on-tertiary-fixed": "#001e2d",
+            "on-error": "#690005",
+            "inverse-on-surface": "#313030",
+            "tertiary-fixed-dim": "#7ed0ff",
+            "on-primary": "#552100",
+            "primary": "#ffb690",
+            "on-secondary-container": "#b7b4b4",
+            "surface-variant": "#353534",
+            "tertiary": "#7ed0ff",
+            "surface-container-highest": "#353534",
+            "on-secondary-fixed-variant": "#474746",
+            "on-tertiary-fixed-variant": "#004c6a",
+            "surface-dim": "#131313",
+            "outline-variant": "#584237",
+            "inverse-surface": "#e5e2e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "headline-lg-mobile": ["Manrope"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "title-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- Ambient Glow Backdrop -->
+<div class="fixed inset-x-0 top-0 h-72 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-primary-container/15 blur-3xl"></div>
+</div>
+<!-- Top Search Header -->
+<header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-xl px-4 pt-4 pb-3">
+<div class="flex items-center justify-between mb-3">
+<span class="font-headline-md text-headline-md font-extrabold tracking-tight text-on-surface">MUSIQ</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-full">Lossless Library</span>
+</div>
+<!-- Search Input Bar -->
+<div class="relative flex items-center bg-surface-container rounded-lg border border-outline-variant/40 focus-within:border-primary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant pl-3.5 text-xl select-none" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md py-2.5 px-3" id="library-search" placeholder="Search your library..." type="text" value="Midnight"/>
+<button aria-label="Clear search" class="p-2 mr-1 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high active:scale-95 transition-all" id="clear-search-btn" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="close">close</span>
+</button>
+</div>
+<!-- Filter Pills -->
+<div aria-label="Search filters" class="flex items-center gap-2 mt-3 overflow-x-auto no-scrollbar" role="tablist">
+<button class="filter-pill px-4 py-1.5 rounded-full font-label-lg text-label-lg bg-inverse-surface text-inverse-on-surface transition-all active:scale-95" data-filter="All" type="button">All</button>
+<button class="filter-pill px-4 py-1.5 rounded-full font-label-lg text-label-lg bg-surface-container text-on-surface-variant border border-outline-variant/30 hover:bg-surface-container-high hover:text-on-surface transition-all active:scale-95" data-filter="Tracks" type="button">Tracks</button>
+<button class="filter-pill px-4 py-1.5 rounded-full font-label-lg text-label-lg bg-surface-container text-on-surface-variant border border-outline-variant/30 hover:bg-surface-container-high hover:text-on-surface transition-all active:scale-95" data-filter="Albums" type="button">Albums</button>
+<button class="filter-pill px-4 py-1.5 rounded-full font-label-lg text-label-lg bg-surface-container text-on-surface-variant border border-outline-variant/30 hover:bg-surface-container-high hover:text-on-surface transition-all active:scale-95" data-filter="Artists" type="button">Artists</button>
+</div>
+</header>
+<!-- Main Scrollable Content -->
+<main class="relative z-10 flex-1 px-4 pt-2 pb-96">
+<!-- Top Results Section -->
+<section aria-labelledby="top-results-heading">
+<div class="flex items-center justify-between mb-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="top-results-heading">Top Results</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 local matches</span>
+</div>
+<div class="space-y-2">
+<!-- Track Result 1 -->
+<div class="group flex items-center gap-3 p-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer active:scale-[0.99]">
+<div class="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Minimalist studio album cover featuring a matte black vinyl record resting on brushed anodized aluminum, lit by a warm amber rim light against a deep charcoal background, luxury audio aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZQRBr1_X_e-FO_KvlrWcsgz3lIeQMwWZIGMaBiov2_RN_qhzaEeaxO2yqZP6NjizDp6BBvcqrQRlh5youDmvmd7F9DBxJx7430Q1VoERwve-LMJ2eobhS7G1gsCE88ll97qgZXo_pxjAUqklkBZG-Krtnsqq2Kpd8RPZ6mZwoPEbK3Ugeg_Svs7o48Gxh8bw9z_YdLJMBwyKnXiwQ9GL0F6aeMlWfpbZin9gHG_az"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Midnight Reverie (24-bit)</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Klangwerk • Analogues</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">04:18</span>
+<button aria-label="More options" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Track Result 2 -->
+<div class="group flex items-center gap-3 p-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer active:scale-[0.99]">
+<div class="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Abstract architectural photography of dark concrete geometry with a single sharp beam of warm orange sunlight slicing through shadow, minimalist luxury album artwork style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC070YolwT2qOi9hweJ1U2l9tvZwiyVNg0IhfQJSabIEG686PEicr_9yvjGMryw7FB1Ym4mDC-BefrKHFvQyDHcjgcd4R-WhMSn_8qOe7BoS6nss4h_VnR1kpETOIRi7KOhIdeFKYpIgfpI8Mcg8hIN_9UFvfLgeaGNyLdMO3Z8tJKtv4H5RBu59UE0cUgYL6cbdalYzqhFQIwKroBM3eWnmY0WKpShuyJr91c9RUoT"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Midnight Static</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Sora Takahashi • Mono</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">03:42</span>
+<button aria-label="More options" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Track Result 3 -->
+<div class="group flex items-center gap-3 p-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer active:scale-[0.99]">
+<div class="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close-up macro photograph of a glowing vacuum tube amplifier filament in a dark audiophile listening room, deep obsidian shadows with subtle copper and orange reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc0fU0brD0mWwX7kpkdMG84Fn8DAIq5aE6-8dCTdJbfg5LzbdJpE1BTAoXIn73j2J5s4KShaLJMK9kAtQWNKFuA4Y068c4iyY51VKya2qnqmsqfGyQI8WmZjGZJaS79_gQqFc3O_PPJ90WFce876UfZT3vOKpAM_JW07PpZg-JkVBbAx0XTiTYEjGJNY-ztDoSWhgvozCuZE-96lujY3FbRhZB5emK4ZR9jy_cv2p5"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">After Midnight Session</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Elena Vance • Studio B</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">05:09</span>
+<button aria-label="More options" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Elevated Glassmorphic Bottom-Sheet Overlay: Up Next — Playback Queue -->
+<section aria-label="Up Next Playback Queue" class="fixed inset-x-0 bottom-[68px] z-40 mx-2 rounded-t-xl rounded-b-lg bg-surface-container/85 backdrop-blur-xl border border-outline-variant/40 shadow-2xl overflow-hidden">
+<!-- Sheet Handle & Header -->
+<div class="flex flex-col items-center pt-2 pb-2 px-4">
+<div class="w-10 h-1 rounded-full bg-outline-variant/60 mb-2.5"></div>
+<div class="w-full flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-lg" data-icon="queue_music">queue_music</span>
+<h3 class="font-title-md text-title-md text-on-surface">Up Next — Playback Queue</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 tracks</span>
+</div>
+</div>
+<div class="px-3 pb-3 space-y-1.5 max-h-72 overflow-y-auto no-scrollbar">
+<!-- Now Playing Track (Highlighted with #FF7A24 / primary-container accent) -->
+<div class="flex items-center gap-3 p-2 rounded-lg bg-primary-container/15 border border-primary-container/40">
+<div class="relative w-10 h-10 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Moody minimalist album art showing brushed dark titanium speaker cone with a subtle glowing orange LED indicator in a pitch-black studio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY8B186O8JHp73E4sN8NC3dHFAjmvG1awykskLN5nv5eTMpTqoGCjZZytU7axgPhuvDySOEjhpW8Vzg-mP5GN8CYokhtBPQ0f6at2AP54-JyjMUSSa-Zqs2zUJolzcRNdx2VPwzB-HkTdBujq5raX3BOtAu1ZpSOWAO_oVc8KT1Mi2OVwiPC-KXaFPzieYZ9H0XrZeccvhe0wlC9VX6kYAitWdUGeGms-vhfj5j6Ds"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-wider">Now Playing</span>
+</div>
+<p class="font-title-md text-title-md text-primary-container truncate">Obsidian Horizon</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Nils Frahm • 04:12</p>
+</div>
+<button aria-label="Pause" class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="pause" data-weight="fill" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+</div>
+<!-- Draggable Queued Tracks -->
+<div class="space-y-1" id="queue-list">
+<!-- Queue Item 1 -->
+<div class="queue-item flex items-center gap-2.5 p-2 rounded-lg bg-surface-container-low/80 hover:bg-surface-container-high transition-colors" draggable="true">
+<span class="material-symbols-outlined text-on-surface-variant/70 cursor-grab active:cursor-grabbing text-lg" data-icon="drag_indicator">drag_indicator</span>
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Sleek dark-mode digital audio waveform art on matte obsidian background with subtle warm copper accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_7YIarNTk2lFPMMnB50cWMxcI_yP7CHh5XFBjGR8jJNw4XAne6wPaJDW2xCJJrAzvJr1ZVZnEWZanL5m07BekRRJKfF2lnKSFAL_XcN5_gfoIpqDxSArCBvnbELokuJmyuH02W4rSlNt1BrmguhjigT17Fux-K2pk5S_uCgl7mMIB-RkdDXg-Yjv6-7m_lK9INVNybDSAfYqSia56gTFFOoleVUSWfR9w0NICeGYa"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Velvet Sub-Bass</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Rival Consoles • 03:54</p>
+</div>
+<button aria-label="Remove from queue" class="remove-queue-btn p-1.5 rounded-full text-on-surface-variant hover:text-error hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-base" data-icon="close">close</span>
+</button>
+</div>
+<!-- Queue Item 2 -->
+<div class="queue-item flex items-center gap-2.5 p-2 rounded-lg bg-surface-container-low/80 hover:bg-surface-container-high transition-colors" draggable="true">
+<span class="material-symbols-outlined text-on-surface-variant/70 cursor-grab active:cursor-grabbing text-lg" data-icon="drag_indicator">drag_indicator</span>
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Minimalist monochrome photograph of an analog synthesizer patch bay in low-key studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8tRWvyZqhhhzMN9QTFjBQaD1cZPqcxVsTpDvAyHwwI_6iRaatUIs5zp0CmDMVXogIuz1w7KdFgbc2MxLjzE1MuauC_mT9Bf2vsNH_g6kNObQvMxPYqUIlvvOzrB4rplPS-V0dfKEo4FN8feD5zGfu5nSAybt7NMCG1vmH2J82o88PQTq3p0zto38rMsTZI5kQJg4NM42RRXfj7SPGqXuZ-3AgHV80J_dJ64DKp08p"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Glass Harmonics</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Olafur Arnalds • 04:45</p>
+</div>
+<button aria-label="Remove from queue" class="remove-queue-btn p-1.5 rounded-full text-on-surface-variant hover:text-error hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-base" data-icon="close">close</span>
+</button>
+</div>
+<!-- Queue Item 3 -->
+<div class="queue-item flex items-center gap-2.5 p-2 rounded-lg bg-surface-container-low/80 hover:bg-surface-container-high transition-colors" draggable="true">
+<span class="material-symbols-outlined text-on-surface-variant/70 cursor-grab active:cursor-grabbing text-lg" data-icon="drag_indicator">drag_indicator</span>
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Atmospheric night cityscape reflected in dark rain-slicked glass with warm amber streetlights, luxury minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg_NOnFKJEieKRemgioFTDrTzoDyVuPqcVWIpzTTPXLk2WZSjU0z25pRGFo31XTwpH97yBQ6MQWUL6-xH-bkC9oKjuLDz-4mt6ef8hZgcEAmZI3RS_CE6WSbh2iGs04tH-TkLqP0INf2WRWODBzpcUvtAcam33wZ4ubS7NB0Rklw2LMXo8LH717_NKPetxVKhSUoYIApOE0A1EwAPt8hLHqoTdXRANTnukICOf-JyK"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Nocturne in C#</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Max Richter • 05:16</p>
+</div>
+<button aria-label="Remove from queue" class="remove-queue-btn p-1.5 rounded-full text-on-surface-variant hover:text-error hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-base" data-icon="close">close</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Persistent BottomNavBar (Search Active) -->
+<nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-transform duration-150" href="#home">
+<span class="material-symbols-outlined text-xl" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1.5 active:scale-95 transition-transform duration-150" href="#search">
+<span class="material-symbols-outlined text-xl" data-icon="search">search</span>
+<span class="font-label-sm text-label-sm mt-0.5">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-transform duration-150" href="#library">
+<span class="material-symbols-outlined text-xl" data-icon="library_music">library_music</span>
+<span class="font-label-sm text-label-sm mt-0.5">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-transform duration-150" href="#playlists">
+<span class="material-symbols-outlined text-xl" data-icon="queue_music">queue_music</span>
+<span class="font-label-sm text-label-sm mt-0.5">Playlists</span>
+</a>
+</nav>
+<script>
+    // Clear search input
+    const searchInput = document.getElementById('library-search');
+    const clearBtn = document.getElementById('clear-search-btn');
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+    });
+
+    // Filter pills active state
+    const filterPills = document.querySelectorAll('.filter-pill');
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        filterPills.forEach(p => {
+          p.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+          p.classList.add('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant/30');
+        });
+        pill.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant/30');
+        pill.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+      });
+    });
+
+    // Remove queued track
+    document.querySelectorAll('.remove-queue-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const item = e.target.closest('.queue-item');
+        if (item) {
+          item.style.opacity = '0';
+          item.style.transform = 'translateX(12px)';
+          item.style.transition = 'all 150ms ease';
+          setTimeout(() => item.remove(), 150);
+        }
+      });
+    });
+  </script>
+</body></html>

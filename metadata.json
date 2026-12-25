@@ -1,0 +1,6 @@
+{
+  "name": "MUSIQ",
+  "description": "High-fidelity local audio player, lossless library manager, playlist curator, and ambient studio playback deck.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

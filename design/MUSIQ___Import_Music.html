@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MUSIQ — Import Local Audio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#00ace9",
+            "on-tertiary": "#00344a",
+            "secondary-fixed": "#e5e2e1",
+            "surface-tint": "#ffb690",
+            "on-error-container": "#ffdad6",
+            "on-primary-container": "#5f2600",
+            "on-secondary-fixed": "#1c1b1b",
+            "secondary-container": "#474746",
+            "background": "#131313",
+            "on-surface": "#e5e2e1",
+            "primary-fixed": "#ffdbca",
+            "secondary": "#c8c6c5",
+            "primary-container": "#ff7a24",
+            "error": "#ffb4ab",
+            "surface-container-high": "#2a2a2a",
+            "secondary-fixed-dim": "#c8c6c5",
+            "outline": "#a78b7d",
+            "inverse-primary": "#9d4300",
+            "tertiary-fixed": "#c5e7ff",
+            "surface-container-low": "#1c1b1b",
+            "on-surface-variant": "#e0c0b1",
+            "surface-container-lowest": "#0e0e0e",
+            "on-primary-fixed-variant": "#783200",
+            "primary-fixed-dim": "#ffb690",
+            "surface-container": "#201f1f",
+            "surface-bright": "#3a3939",
+            "error-container": "#93000a",
+            "on-background": "#e5e2e1",
+            "on-tertiary-container": "#003c54",
+            "on-secondary": "#313030",
+            "surface": "#131313",
+            "on-primary-fixed": "#341100",
+            "on-tertiary-fixed": "#001e2d",
+            "on-error": "#690005",
+            "inverse-on-surface": "#313030",
+            "tertiary-fixed-dim": "#7ed0ff",
+            "on-primary": "#552100",
+            "primary": "#ffb690",
+            "on-secondary-container": "#b7b4b4",
+            "surface-variant": "#353534",
+            "tertiary": "#7ed0ff",
+            "surface-container-highest": "#353534",
+            "on-secondary-fixed-variant": "#474746",
+            "on-tertiary-fixed-variant": "#004c6a",
+            "surface-dim": "#131313",
+            "outline-variant": "#584237",
+            "inverse-surface": "#e5e2e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": [
+              "Manrope"
+            ],
+            "headline-md": [
+              "Manrope"
+            ],
+            "headline-lg-mobile": [
+              "Manrope"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "display-lg": [
+              "Manrope"
+            ],
+            "headline-sm": [
+              "Manrope"
+            ],
+            "title-md": [
+              "Inter"
+            ],
+            "title-lg": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "display-lg-mobile": [
+              "Manrope"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "label-lg": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg-mobile": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "title-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "600"
+              }
+            ],
+            "title-lg": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "38px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 docked full-width top-0 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl">
+<div class="flex justify-between items-center w-full px-4 py-3">
+<button aria-label="Back" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-transform duration-150" data-icon="arrow_back" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface dark:text-on-surface">MUSIQ</span>
+<button aria-label="Close" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-transform duration-150" data-icon="close" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-4 pt-4 pb-44 max-w-md mx-auto w-full space-y-6">
+<!-- Clean Header -->
+<section class="space-y-1.5">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Import Local Audio</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Add tracks from your device to your offline library.</p>
+</section>
+<!-- Dashed Glassmorphic Dropzone / File-Picker Card -->
+<section class="relative overflow-hidden rounded-xl bg-surface-container/70 backdrop-blur-xl border-2 border-dashed border-outline-variant p-6 flex flex-col items-center text-center">
+<!-- Subtle Ambient Glow -->
+<div class="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-48 rounded-full bg-primary-container/15 blur-3xl"></div>
+<div class="relative z-10 w-14 h-14 rounded-full bg-surface-container-high border border-outline-variant/60 flex items-center justify-center text-primary-container mb-4" data-icon="upload_file">
+<span class="material-symbols-outlined" style="font-size: 28px;">upload_file</span>
+</div>
+<h2 class="relative z-10 font-title-lg text-title-lg text-on-surface mb-1">Drop audio files here</h2>
+<p class="relative z-10 font-body-md text-body-md text-on-surface-variant mb-5">High-resolution &amp; lossless formats supported</p>
+<input accept=".mp3,.wav,.flac,.m4a,.aac,.ogg,.opus" class="hidden" id="audio-file-input" multiple="" type="file"/>
+<button class="relative z-10 w-full py-3 px-6 rounded-full bg-primary-container text-surface-container-lowest font-title-md text-title-md font-semibold flex items-center justify-center gap-2 hover:opacity-95 active:scale-95 transition-transform duration-150" data-icon="folder_open" id="browse-files-btn" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">folder_open</span>
+<span>Browse Device Files</span>
+</button>
+<!-- Supported Format Pills -->
+<div class="relative z-10 mt-6 flex flex-wrap items-center justify-center gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/50 font-label-sm text-label-sm text-on-surface-variant">MP3</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/50 font-label-sm text-label-sm text-on-surface-variant">WAV</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/50 font-label-sm text-label-sm text-on-surface-variant">FLAC</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/50 font-label-sm text-label-sm text-on-surface-variant">M4A</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/50 font-label-sm text-label-sm text-on-surface-variant">AAC</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/50 font-label-sm text-label-sm text-on-surface-variant">OGG</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/50 font-label-sm text-label-sm text-on-surface-variant">OPUS</span>
+</div>
+</section>
+<!-- Recent Imports Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Imports</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 items</span>
+</div>
+<div class="space-y-2.5">
+<!-- Item 1: FLAC track with 75% #FF7A24 progress bar -->
+<div class="rounded-xl bg-surface-container-low border border-outline-variant/40 p-3.5 space-y-2.5">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container shrink-0" data-icon="audio_file">
+<span class="material-symbols-outlined">audio_file</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Midnight_Echoes_24bit.flac</p>
+<p class="font-label-sm text-label-sm text-primary">Extracting metadata &amp; artwork...</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface shrink-0">75%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full w-3/4 rounded-full bg-primary-container transition-all duration-300"></div>
+</div>
+</div>
+<!-- Item 2: Completed MP3 track with green checkmark -->
+<div class="rounded-xl bg-surface-container-low border border-outline-variant/40 p-3.5 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant shrink-0" data-icon="music_note">
+<span class="material-symbols-outlined">music_note</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Solaris_Drift_Master.mp3</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">320 kbps • Added to Library</p>
+</div>
+</div>
+<div class="w-7 h-7 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary shrink-0" data-icon="check_circle" data-weight="fill">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 20px;">check_circle</span>
+</div>
+</div>
+<!-- Item 3: Duplicate-detected notice -->
+<div class="rounded-xl bg-surface-container-low border border-outline-variant/40 p-3.5 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0" data-icon="content_copy">
+<span class="material-symbols-outlined">content_copy</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Analog_Dreams_v2.wav</p>
+<p class="font-label-sm text-label-sm text-primary">Duplicate detected • Skipped</p>
+</div>
+</div>
+<div class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-primary shrink-0" data-icon="info">
+<span class="material-symbols-outlined" style="font-size: 18px;">info</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Persistent Mini-Player (docked directly above BottomNavBar) -->
+<div class="fixed bottom-16 left-0 right-0 z-40 px-3 pb-2 pointer-events-none">
+<div class="pointer-events-auto max-w-md mx-auto rounded-xl bg-surface-container/80 backdrop-blur-xl border border-outline-variant/40 p-2.5 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<img alt="Now playing album art" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-surface-container-high" data-alt="Minimalist dark studio album cover featuring a matte black anodized aluminum vinyl record with a subtle warm amber #FF7A24 radial light reflection on a deep charcoal surface, luxury audio aesthetic, high contrast, crisp studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlnkgjSX3GKqHbAZQKARHaCIkwGdVUQH6ZFwtx4zSwEj_jKs7NWQ-W3MvWop4QrFAQT6P1YXx81Bmr8MxNXFlfp3k9FQPeD9WVpj5ZhBtov9PlpoML4rCJjlAaqcfIApdm8bmqLycM0IIXN_6oaUMKJyiOhNKAJo5HQWG2nwVmmqvt0-7twBoInuAGCp6sR4GRte2uKXckMFham6_KhCkKR1pKmpUaXlL59k37_JL4"/>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Nocturne in Charcoal</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Klangwerk • Lossless</p>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Play or Pause" class="w-9 h-9 rounded-full bg-on-surface text-surface flex items-center justify-center active:scale-95 transition-transform duration-150" data-icon="pause" id="mini-play-btn" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">pause</span>
+</button>
+<button aria-label="Next Track" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-transform duration-150" data-icon="skip_next" type="button">
+<span class="material-symbols-outlined" style="font-size: 22px;">skip_next</span>
+</button>
+</div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-transform duration-150" data-icon="home" href="#">
+<span class="material-symbols-outlined" style="font-size: 22px;">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-transform duration-150" data-icon="search" href="#">
+<span class="material-symbols-outlined" style="font-size: 22px;">search</span>
+<span class="font-label-sm text-label-sm mt-0.5">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1.5 active:scale-95 transition-transform duration-150" data-icon="library_music" href="#">
+<span class="material-symbols-outlined" style="font-size: 22px;">library_music</span>
+<span class="font-label-sm text-label-sm mt-0.5">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-transform duration-150" data-icon="queue_music" href="#">
+<span class="material-symbols-outlined" style="font-size: 22px;">queue_music</span>
+<span class="font-label-sm text-label-sm mt-0.5">Playlists</span>
+</a>
+</nav>
+<script>
+    const browseBtn = document.getElementById('browse-files-btn');
+    const fileInput = document.getElementById('audio-file-input');
+    browseBtn?.addEventListener('click', () => fileInput?.click());
+
+    const miniPlayBtn = document.getElementById('mini-play-btn');
+    miniPlayBtn?.addEventListener('click', () => {
+      const iconSpan = miniPlayBtn.querySelector('.material-symbols-outlined');
+      if (!iconSpan) return;
+      const isPlaying = iconSpan.textContent.trim() === 'pause';
+      iconSpan.textContent = isPlaying ? 'play_arrow' : 'pause';
+      miniPlayBtn.setAttribute('data-icon', isPlaying ? 'play_arrow' : 'pause');
+    });
+  </script>
+</body></html>
